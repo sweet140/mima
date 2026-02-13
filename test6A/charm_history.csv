@@ -1,0 +1,15 @@
+﻿指令行号,指令内容,作用说明
+168,sudo apt update && sudo apt install --yes build-essential flex bison wget subversion m4 python3 python3-dev python3-setuptools libgmp-dev libssl-dev,安装编译 charm-crypto 的基础依赖（编译器、GMP 大数库、OpenSSL 等）
+169,wget https://crypto.stanford.edu/pbc/files/pbc-0.5.14.tar.gz,下载 charm-crypto 依赖的 PBC 配对库 源码（charm 核心依赖）
+171,cd pbc-0.5.14/,进入 PBC 源码目录
+172,"./configure LDFLAGS=""-lgmp""",配置 PBC 编译参数（关联 GMP 库）
+174,sudo make -j20,编译 PBC 源码（-j20 用 20 核加速）
+175,sudo make install,安装 PBC 库到系统路径
+176-177,ldconfig/sudo ldconfig,更新系统库缓存，让系统识别新安装的 PBC 库
+179,git clone https://github.com/JHUISI/charm.git,从官方仓库克隆 charm-crypto 源码
+180,cd charm/,进入 charm 源码目录
+182,./configure.sh,执行 charm 的配置脚本（检测环境、生成编译配置）
+183,sudo make -j20,编译 charm-crypto 源码（核心编译步骤）
+184,sudo make install,将编译好的 charm-crypto 安装到系统路径（默认 /usr/local/）
+186,sudo ldconfig,再次更新库缓存，确保 charm-crypto 的库文件被系统识别
+196-197,sudo cp -rf libpbc.so.1 libpbc.so.1.0.0 /lib/x86_64-linux-gnu,手动复制 PBC 库文件到系统标准库路径（解决可能的库找不到问题）
