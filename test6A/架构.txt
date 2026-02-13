@@ -1,0 +1,27 @@
+federated_learning/
+├── config/
+│   ├── base_config.py          # 基础配置（训练超参、路径等）
+│   └── crypto_config.py        # 加密方案配置（曲线类型、DLog范围等）
+├── data/
+│   ├── data_loader.py          # 数据加载器（糖尿病数据集、模拟数据）
+│   └── data_splitter.py       # 数据纵向切分与训练/测试划分
+├── models/
+│   ├── model_base.py          # 模型基类
+│   ├── linear_model.py        # 线性回归模型（明文计算用）
+│   └── mlp_model.py          # MLP模型（占位，可后续扩展）
+├── crypto/
+│   ├── homomorphic.py         # 真实Paillier同态加密（占位）
+│   ├── function_enc.py        # qMIFE 二次函数加密方案（核心）
+│   └── cipher_ops.py         # 密文运算辅助函数（safe_exp等）
+├── nodes/
+│   ├── client/
+│   │   ├── base_client.py     # 客户端基类
+│   │   └── train_client.py    # 训练客户端（数据持有、加密）
+│   └── server/
+│       ├── base_server.py     # 服务器基类
+│       └── aggregate_server.py # 聚合服务器（密钥生成、梯度计算、参数更新）
+├── utils/
+│   ├── logger.py             # 日志记录（简单实现）
+│   ├── exceptions.py         # 自定义异常
+│   └── dlog.py              # 离散对数求解器（BSGS）
+└── main.py                  # 主训练流程

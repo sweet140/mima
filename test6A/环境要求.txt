@@ -1,0 +1,4 @@
+安装依赖：charm-crypto, numpy, scikit-learn, matplotlib, tqdm。
+
+确保环境已正确配置PBC库和Charm-Crypto。
+
